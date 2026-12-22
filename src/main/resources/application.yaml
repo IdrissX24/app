@@ -1,0 +1,46 @@
+spring:
+  application:
+    name: app
+  security:
+    oauth2:
+      client:
+        registration:
+          keycloak:
+            client-id: erp-app
+            client-secret: bfDaoaVvcILSUg64JrWlQRzhaGKTPDH4y1upK3fPa5yglJJ3NQbwTrfCGkSfi4Xe17BmQ1o1yPODCMvwLmVl7Q
+          scope:
+            - openid
+            - profile
+            - email
+          authorization-grant-type: authorization_code
+          redirect-uri: http://localhost:8080/login/oauth2/code/keycloak
+        provider:
+          keycloak:
+            issuer-uri: http://127.0.0.1:8090/realms/first_realm
+            user-name-attribute: preferred_username
+
+  datasource:
+    url: ${SPRING_DATASOURCE_URL}
+    username: ${SPRING_DATASOURCE_USERNAME}
+    password: ${SPRING_DATASOURCE_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+logging:
+  level:
+    org.springframework.security: TRACE
+    org.springframework.web: DEBUG
+
+app:
+  fixtures:
+    enabled: true
+  jwt:
+    secret: "S4/jyufUaoQEKHvBvlHOXOPg87wV7Z0eyGnnnfvN1x8="
+    expiration: 86400000

@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Register</title>
+</head>
+<body>
+
+<h1>Create an account</h1>
+
+<p th:if="${error}" th:text="${error}" style="color:red"></p>
+
+<form th:action="@{/register}"
+      th:object="${registerRequest}"
+      method="post">
+
+    <div>
+        <label>Username</label>
+        <input type="text" th:field="*{username}" required>
+        <p th:if="${#fields.hasErrors('username')}"
+           th:errors="*{username}" style="color:red"></p>
+    </div>
+
+    <div>
+        <label>Email</label>
+        <input type="email" th:field="*{email}" required>
+        <p th:if="${#fields.hasErrors('email')}"
+           th:errors="*{email}" style="color:red"></p>
+    </div>
+
+    <div>
+        <label>Password</label>
+        <input type="password" th:field="*{password}" required>
+        <p th:if="${#fields.hasErrors('password')}"
+           th:errors="*{password}" style="color:red"></p>
+    </div>
+
+    <select name="roleId" id="role" th:field="*{role_id}">
+
+        <option value="">Select a role</option>
+
+        <option th:each="role : ${roles}"
+                th:value="${role.id}"
+                th:text="${role.title}">
+        </option>
+
+    </select>
+
+    <button type="submit">Sign Up</button>
+
+</form>
+
+<p>
+    Already have an account?
+    <a th:href="@{/login}">Login</a>
+</p>
+
+</body>
+</html>
