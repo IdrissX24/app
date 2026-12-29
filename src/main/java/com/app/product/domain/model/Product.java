@@ -29,4 +29,8 @@ public class Product {
     private Set<File> files;
     private Image thumbnail;
     private Set<TierPrice> tierPrices;
+
+    public BigDecimal calculatedPrice(Integer qte, BigDecimal price) {
+        return price.multiply(BigDecimal.valueOf(qte));
+    }
 }
