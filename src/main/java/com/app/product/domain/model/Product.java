@@ -31,6 +31,19 @@ public class Product {
     private Set<TierPrice> tierPrices;
 
     public BigDecimal calculatedPrice(Integer qte, BigDecimal price) {
+
+        if (qte == null || qte < 0) {
+            throw new IllegalArgumentException(
+                    "Quantity must be greater than or equal to zero"
+            );
+        }
+
+        if (price == null || price.compareTo(BigDecimal.ZERO) < 0) {
+            throw new IllegalArgumentException(
+                    "Price must be greater than or equal to zero"
+            );
+        }
+
         return price.multiply(BigDecimal.valueOf(qte));
     }
 }
